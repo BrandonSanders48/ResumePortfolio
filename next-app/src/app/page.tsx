@@ -137,23 +137,24 @@ export default async function Home() {
 
               <HeroSearch />
 
-              <div className="flex flex-wrap gap-2.5 justify-center lg:justify-start">
-                <ResumeDownloadButton />
-                <Link href="/projects/vmware-to-proxmox" className="btn-outline">
-                  VMware to Proxmox case study
-                </Link>
-                <a href="https://www.linkedin.com/in/brandonsanders48" target="_blank" rel="noopener" className="btn-outline">
-                  <FontAwesomeIcon icon={faLinkedinIn} className="text-xs" /> LinkedIn
-                </a>
-                <a href="https://github.com/brandonsanders48" target="_blank" rel="noopener" className="btn-outline">
-                  <FontAwesomeIcon icon={faGithub} className="text-xs" /> GitHub
-                </a>
-                <a href="https://www.credly.com/users/brandonsanders" target="_blank" rel="noopener" className="btn-outline">
-                  <FontAwesomeIcon icon={faAward} className="text-xs" /> Credly
-                </a>
-                <a href="#contact" className="btn-outline">
-                  <FontAwesomeIcon icon={faEnvelope} className="text-xs" /> Contact
-                </a>
+              <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-5 lg:justify-start">
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <ResumeDownloadButton />
+                  <a href="#contact" className="btn-outline">
+                    <FontAwesomeIcon icon={faEnvelope} className="text-xs" /> Contact
+                  </a>
+                </div>
+                <div className="flex items-center gap-4 text-sm font-semibold text-accent">
+                  <a href="https://www.linkedin.com/in/brandonsanders48" target="_blank" rel="noopener" className="py-2 hover:underline">
+                    <FontAwesomeIcon icon={faLinkedinIn} /> LinkedIn
+                  </a>
+                  <a href="https://github.com/brandonsanders48" target="_blank" rel="noopener" className="py-2 hover:underline">
+                    <FontAwesomeIcon icon={faGithub} /> GitHub
+                  </a>
+                  <a href="https://www.credly.com/users/brandonsanders" target="_blank" rel="noopener" className="py-2 hover:underline">
+                    <FontAwesomeIcon icon={faAward} /> Credly
+                  </a>
+                </div>
               </div>
             </div>
 
