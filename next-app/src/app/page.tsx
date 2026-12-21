@@ -121,7 +121,7 @@ export default async function Home() {
               </h1>
 
               <p className="text-base lg:text-lg text-ink/55 mb-7 max-w-xl mx-auto lg:mx-0">
-                IT Security Leader &amp; Manager, Risk &amp; Compliance, Infrastructure Strategy, GRC
+                I lead IT and security for a multi-site healthcare organization, from infrastructure planning to the systems clinical teams rely on every day.
               </p>
 
               <div className="flex flex-wrap gap-2 justify-center lg:justify-start mb-8">
@@ -139,6 +139,9 @@ export default async function Home() {
 
               <div className="flex flex-wrap gap-2.5 justify-center lg:justify-start">
                 <ResumeDownloadButton />
+                <Link href="/projects/vmware-to-proxmox" className="btn-outline">
+                  VMware to Proxmox case study
+                </Link>
                 <a href="https://www.linkedin.com/in/brandonsanders48" target="_blank" rel="noopener" className="btn-outline">
                   <FontAwesomeIcon icon={faLinkedinIn} className="text-xs" /> LinkedIn
                 </a>

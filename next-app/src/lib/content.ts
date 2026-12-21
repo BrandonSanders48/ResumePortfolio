@@ -364,6 +364,8 @@ export type Project = {
   icon: string;
   title: string;
   description: string;
+  outcome: string;
+  caseStudyHref?: string;
   tags: string[];
   link?: { label: string; href: string };
 };
@@ -373,7 +375,8 @@ export const projects: Project[] = [
     icon: "hospital",
     title: "IT & Network Infrastructure Design, Salina Health Education Foundation",
     description:
-      "Designed the complete IT and network infrastructure for a new healthcare facility, including network topology, segmentation strategy, server room layout, and security architecture, ensuring HIPAA compliance and operational resilience from day one.",
+      "Planned the network topology, server room layout, and security architecture for a new healthcare facility.",
+    outcome: "Delivered a facility design with network segmentation, failover, and recovery built in from day one.",
     tags: [
       "Network topology & segmentation design",
       "Server room architecture",
@@ -387,7 +390,8 @@ export const projects: Project[] = [
     icon: "scale-balanced",
     title: "Risk & Compliance Program, Saint Francis Ministries",
     description:
-      "Established and contributed to a risk and compliance program across a multi-database healthcare organization, achieving HIPAA alignment and SOC 2 audit readiness while serving as an elected HIPAA committee member.",
+      "Helped establish a risk and compliance program across a multi-database healthcare organization while serving on its HIPAA committee.",
+    outcome: "Aligned policies with HIPAA requirements and prepared the organization for a SOC 2 audit.",
     tags: [
       "Risk assessments & mitigation",
       "HIPAA committee (elected)",
@@ -400,7 +404,8 @@ export const projects: Project[] = [
     icon: "lock",
     title: "Security Modernization, Salina Health Education Foundation",
     description:
-      "Led a targeted security modernization initiative, transitioning the organization from legacy authentication to Azure SSO with MFA and enforcing HTTPS-only policies, measurably improving the security posture.",
+      "Led the transition from legacy authentication and rolled out HTTPS-only policies.",
+    outcome: "Staff gained a single Azure sign-in protected by multifactor authentication.",
     tags: [
       "Azure SSO & MFA enforcement",
       "HTTPS-only policy rollout",
@@ -413,7 +418,8 @@ export const projects: Project[] = [
     icon: "network-wired",
     title: "Sophos NDR on Proxmox, Salina Health Education Foundation",
     description:
-      "Deployed Sophos Network Detection & Response (NDR) on Proxmox for the organization, overcoming undocumented compatibility and configuration challenges to run a commercial enterprise security appliance on an open-source hypervisor. Documented the full solution on GitHub to help others in the community do the same.",
+      "Resolved undocumented compatibility issues to deploy the Sophos Network Detection & Response appliance on an open-source hypervisor.",
+    outcome: "Published a deployment guide for running Sophos NDR on Proxmox.",
     tags: ["Sophos NDR", "Proxmox", "Network Detection & Response", "Virtualization", "Security Research"],
     link: { label: "View on GitHub", href: "https://github.com/BrandonSanders48/SophosNDR-Proxmox" },
   },
@@ -421,14 +427,17 @@ export const projects: Project[] = [
     icon: "server",
     title: "VMware to Proxmox Migration, Salina Health Education Foundation",
     description:
-      "Led an enterprise virtualization migration off VMware to Proxmox across multiple hosts and 10+ production VMs, eliminating recurring licensing costs driven by post-Broadcom acquisition price increases while planning and executing the cutover with minimal disruption to clinical and administrative systems.",
+      "Led the move to Proxmox across multiple hosts and planned the cutover around clinical and administrative operations.",
+    outcome: "Migrated 10+ production VMs and eliminated recurring VMware licensing costs.",
+    caseStudyHref: "/projects/vmware-to-proxmox",
     tags: ["Proxmox", "VMware migration", "Virtualization", "Cost optimization", "Cutover planning"],
   },
   {
     icon: "building-shield",
     title: "Disaster Recovery Hot Site, Salina Health Education Foundation",
     description:
-      "Designed and implemented an active hot site disaster recovery solution using Dell PowerStore Metro synchronous replication paired with a Layer 2 network bridge between sites, enabling near-instant failover with minimal data loss to protect critical healthcare systems during an outage.",
+      "Built a second, active site using Dell PowerStore Metro synchronous replication and a Layer 2 bridge between locations.",
+    outcome: "Enabled critical healthcare systems to fail over to the recovery site with minimal data loss.",
     tags: ["Dell PowerStore Metro", "Disaster recovery", "Layer 2 bridging", "Business continuity", "High availability"],
   },
 ];

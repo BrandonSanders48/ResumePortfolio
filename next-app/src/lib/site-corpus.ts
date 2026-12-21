@@ -31,6 +31,7 @@ const PAGES: { path: string; label: string }[] = [
   { path: "/", label: "Home" },
   { path: "/highlights", label: "Highlights" },
   { path: "/projects", label: "Projects" },
+  { path: "/projects/vmware-to-proxmox", label: "VMware to Proxmox case study" },
   { path: "/volunteer", label: "Volunteer" },
 ];
 

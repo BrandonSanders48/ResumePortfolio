@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import puppeteer from "puppeteer";
+import { renderPdf } from "@/lib/render-pdf";
 import { PDFDocument } from "pdf-lib";
 import { isAuthorized } from "@/lib/editor-guard";
 import { listDocs, pickDefaultDoc, readDoc, publishPdf } from "@/lib/editor-docs";
@@ -99,23 +100,8 @@ export async function POST(req: NextRequest) {
 
   const combinedHtml = combinePagesHtml(pages, getRequestOrigin(req));
 
-  let browser;
   try {
-    browser = await puppeteer.launch({
-      headless: true,
-      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
-      args: ["--no-sandbox", "--disable-setuid-sandbox"],
-    });
-    const page = await browser.newPage();
-    await page.setContent(combinedHtml, { waitUntil: "domcontentloaded", timeout: 60000 });
-    await page.waitForNetworkIdle({ idleTime: 500, timeout: 60000 }).catch(() => {});
-    // Network going idle means the font files finished downloading, not that
-    // the browser has finished swapping them in (font-display: swap can
-    // still be showing the fallback font at that point) -- wait for the
-    // actual font-loading promise too so the PDF never captures a
-    // fallback-font frame that would look heavier/different from the preview.
-    await page.evaluate(() => document.fonts.ready).catch(() => {});
-    let pdfBytes: Uint8Array = await page.pdf({ format: "letter", printBackground: true });
+    let pdfBytes: Uint8Array = await renderPdf(combinedHtml);
 
     if (body.pdfAlert) {
       const message = getPdfAlertMessage(jobName);
@@ -150,8 +136,6 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     const message = err instanceof Error ? err.message : "PDF export failed.";
     return NextResponse.json({ success: false, message }, { status: 500 });
-  } finally {
-    await browser?.close();
   }
 }
 
