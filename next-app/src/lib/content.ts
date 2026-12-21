@@ -450,7 +450,7 @@ export const volunteerRoles: VolunteerRole[] = [
     period: "Mar 2026 – Present",
     category: "Science & Technology",
     description:
-      "As a Code Taskforce Member with (ISC)², the world's leading cybersecurity professional organization, I volunteer my time and expertise toward expanding access to cybersecurity education globally. This work reflects my belief that a stronger, more diverse cybersecurity workforce benefits everyone.",
+      "As a member of the ISC2 Code Taskforce, I help keep ISC2’s Code of Professional Conduct relevant to the decisions cybersecurity professionals face every day. Leading IT and security for a healthcare organization shapes the perspective I bring to that work. A decision about access to a clinical system, for example, calls for judgment about both patient privacy and the needs of the people delivering care. Across the taskforce, members draw on experience from different industries and regions to help ISC2 put the Code into practice worldwide and refine its guidance as new technologies and professional expectations emerge.",
   },
   {
     icon: "graduation-cap",
