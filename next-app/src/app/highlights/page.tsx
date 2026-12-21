@@ -90,7 +90,7 @@ export default function HighlightsPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-line">
+              <div id="ceo-challenge-coin" className="scroll-mt-20 bg-white rounded-2xl border border-line">
                 <EmployerHeader
                   logo="/files/images/logos/saint-francis-ministries.png"
                   employer="Saint Francis Ministries"

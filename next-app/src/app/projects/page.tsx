@@ -60,7 +60,7 @@ export default function ProjectsPage() {
             </SectionHeading>
             <div className="grid md:grid-cols-2 gap-6">
               {projects.map((project) => (
-                <div key={project.title} className="bg-white rounded-2xl border border-line flex flex-col">
+                <div key={project.title} id={project.id} className="scroll-mt-20 bg-white rounded-2xl border border-line flex flex-col">
                   <div className="bg-ink p-4 flex items-center gap-3 rounded-t-2xl">
                     <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white/80 text-lg shrink-0" aria-hidden="true">
                       <FontAwesomeIcon icon={icons[project.icon]} />

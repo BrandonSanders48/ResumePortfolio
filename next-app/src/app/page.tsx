@@ -380,6 +380,17 @@ export default async function Home() {
                           <li key={b}>{b}</li>
                         ))}
                       </ul>
+                      {job.links && (
+                        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                          {job.links.map((link) => (
+                            <li key={link.href}>
+                              <Link href={link.href} className="text-sm font-semibold text-accent underline underline-offset-4">
+                                {link.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </div>
                 </div>

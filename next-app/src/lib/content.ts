@@ -361,6 +361,7 @@ export const technicalHighlights: TechnicalHighlight[] = [
 ];
 
 export type Project = {
+  id?: string;
   icon: string;
   title: string;
   description: string;
@@ -389,6 +390,7 @@ export const projects: Project[] = [
   {
     icon: "scale-balanced",
     title: "Risk & Compliance Program, Saint Francis Ministries",
+    id: "risk-and-compliance",
     description:
       "Helped establish a risk and compliance program across a multi-database healthcare organization while serving on its HIPAA committee.",
     outcome: "Aligned policies with HIPAA requirements and prepared the organization for a SOC 2 audit.",
@@ -473,6 +475,7 @@ export const volunteerRoles: VolunteerRole[] = [
 ];
 
 export type ExperienceItem = {
+  links?: { label: string; href: string }[];
   role: string;
   period: string;
   /** Company logo under /files/images/logos/, shown beside the role. */
@@ -483,6 +486,7 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     role: "Network Administrator, Salina Health Education Foundation",
+    links: [{ label: "VMware to Proxmox case study", href: "/projects/vmware-to-proxmox" }],
     logo: "/files/images/logos/salina-family-healthcare.png",
     period: "2023 – Present",
     bullets: [
@@ -499,6 +503,10 @@ export const experience: ExperienceItem[] = [
   },
   {
     role: "Cybersecurity Analyst, Saint Francis Ministries",
+    links: [
+      { label: "Risk & Compliance Program", href: "/projects#risk-and-compliance" },
+      { label: "CEO Challenge Coin", href: "/highlights#ceo-challenge-coin" },
+    ],
     logo: "/files/images/logos/saint-francis-ministries.png",
     period: "2021 – 2022",
     bullets: [
