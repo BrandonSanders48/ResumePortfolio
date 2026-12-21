@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:ask": "node scripts/check-ask.mjs"
   },
   "dependencies": {
     "@codemirror/lang-html": "^6.4.12",

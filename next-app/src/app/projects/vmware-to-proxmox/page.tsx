@@ -59,7 +59,8 @@ export default function MigrationCaseStudy() {
           <h2 className="mb-3 font-serif text-2xl leading-tight sm:text-3xl">What changed for the foundation</h2>
           <p>
             Proxmox took over the production workloads that had run on VMware. For the foundation, the financial
-            result lasts beyond the cutover: those workloads no longer require recurring VMware licenses. For staff,
+            result lasts beyond the cutover: those workloads no longer require recurring VMware licenses. This case
+            study does not give a dollar amount for the savings. For staff,
             the change was largely behind the scenes, with minimal disruption to clinical and administrative systems.
           </p>
         </section>
