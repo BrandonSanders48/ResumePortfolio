@@ -22,7 +22,7 @@ import { getCredlyBadgeCount } from "@/lib/credly";
 const metrics = [
   { value: "5+", label: "Years IT Leadership" },
   { value: "3", label: "Organizations Secured" },
-  { value: "HIPAA", label: "& SOC 2 Compliance" },
+  { value: "HIPAA", label: "& SOC 2 Experience" },
   { value: "3", label: "Governance Committees" },
   { value: "CISSP", label: "Certified · CISM Pursuing" },
 ];
@@ -121,12 +121,12 @@ export default async function Home() {
               </h1>
 
               <p className="text-base lg:text-lg text-ink/55 mb-7 max-w-xl mx-auto lg:mx-0">
-                IT Security Leader &amp; Manager, Risk &amp; Compliance, Infrastructure Strategy, GRC
+                I lead IT and security for a multi-site healthcare organization, from infrastructure planning to the systems clinical teams rely on every day.
               </p>
 
               <div className="flex flex-wrap gap-2 justify-center lg:justify-start mb-8">
                 <span className="pill">Salina, KS</span>
-                <span className="pill pill-accent">IT Manager / CTO Track</span>
+                <span className="pill pill-accent">IT Leadership &amp; Security Strategy</span>
                 <a href="https://www.credly.com/badges/3c84ffd0-0c4d-4551-bc52-2309e51f0597" target="_blank" rel="noopener noreferrer">
                   <span className="pill">(ISC)² CISSP</span>
                 </a>
@@ -137,20 +137,24 @@ export default async function Home() {
 
               <HeroSearch />
 
-              <div className="flex flex-wrap gap-2.5 justify-center lg:justify-start">
-                <ResumeDownloadButton />
-                <a href="https://www.linkedin.com/in/brandonsanders48" target="_blank" rel="noopener" className="btn-outline">
-                  <FontAwesomeIcon icon={faLinkedinIn} className="text-xs" /> LinkedIn
-                </a>
-                <a href="https://github.com/brandonsanders48" target="_blank" rel="noopener" className="btn-outline">
-                  <FontAwesomeIcon icon={faGithub} className="text-xs" /> GitHub
-                </a>
-                <a href="https://www.credly.com/users/brandonsanders" target="_blank" rel="noopener" className="btn-outline">
-                  <FontAwesomeIcon icon={faAward} className="text-xs" /> Credly
-                </a>
-                <a href="#contact" className="btn-outline">
-                  <FontAwesomeIcon icon={faEnvelope} className="text-xs" /> Contact
-                </a>
+              <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-5 lg:justify-start">
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <ResumeDownloadButton />
+                  <a href="#contact" className="btn-outline">
+                    <FontAwesomeIcon icon={faEnvelope} className="text-xs" /> Contact
+                  </a>
+                </div>
+                <div className="flex items-center gap-4 text-sm font-semibold text-accent">
+                  <a href="https://www.linkedin.com/in/brandonsanders48" target="_blank" rel="noopener" className="py-2 hover:underline">
+                    <FontAwesomeIcon icon={faLinkedinIn} /> LinkedIn
+                  </a>
+                  <a href="https://github.com/brandonsanders48" target="_blank" rel="noopener" className="py-2 hover:underline">
+                    <FontAwesomeIcon icon={faGithub} /> GitHub
+                  </a>
+                  <a href="https://www.credly.com/users/brandonsanders" target="_blank" rel="noopener" className="py-2 hover:underline">
+                    <FontAwesomeIcon icon={faAward} /> Credly
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -200,7 +204,7 @@ export default async function Home() {
               <p className="text-ink/70 leading-relaxed mb-4">
                 I&apos;m an IT and cybersecurity leader with a track record of building secure, compliant, and resilient technology environments
                 across healthcare and nonprofit organizations. I bridge technical depth with strategic oversight, translating organizational risk
-                into policy, leading cross-functional security committees, and driving initiatives that align IT operations with business goals
+                into policy, serving on cross-functional security committees, and driving initiatives that align IT operations with business goals
                 and regulatory requirements.
               </p>
               <p className="text-ink/70 leading-relaxed mb-4">
@@ -377,6 +381,17 @@ export default async function Home() {
                           <li key={b}>{b}</li>
                         ))}
                       </ul>
+                      {job.links && (
+                        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                          {job.links.map((link) => (
+                            <li key={link.href}>
+                              <Link href={link.href} className="text-sm font-semibold text-accent underline underline-offset-4">
+                                {link.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </div>
                 </div>

@@ -21,8 +21,9 @@ const Turnstile = forwardRef<
     siteKey: string | null;
     onVerify: (token: string) => void;
     onExpire?: () => void;
+    onError?: () => void;
   }
->(function Turnstile({ siteKey, onVerify, onExpire }, ref) {
+>(function Turnstile({ siteKey, onVerify, onExpire, onError }, ref) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const [scriptReady, setScriptReady] = useState(false);
@@ -43,6 +44,7 @@ const Turnstile = forwardRef<
       sitekey: siteKey,
       callback: (token: string) => onVerify(token),
       "expired-callback": () => onExpire?.(),
+      ...(onError && { "error-callback": onError }),
     });
     widgetIdRef.current = widgetId;
     return () => {
@@ -59,6 +61,7 @@ const Turnstile = forwardRef<
         src="https://challenges.cloudflare.com/turnstile/v0/api.js"
         strategy="afterInteractive"
         onReady={() => setScriptReady(true)}
+        onError={onError}
       />
       <div ref={containerRef} id={`turnstile-${id}`} />
     </>

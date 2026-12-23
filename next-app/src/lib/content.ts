@@ -361,9 +361,12 @@ export const technicalHighlights: TechnicalHighlight[] = [
 ];
 
 export type Project = {
+  id?: string;
   icon: string;
   title: string;
   description: string;
+  outcome: string;
+  caseStudyHref?: string;
   tags: string[];
   link?: { label: string; href: string };
 };
@@ -373,7 +376,8 @@ export const projects: Project[] = [
     icon: "hospital",
     title: "IT & Network Infrastructure Design, Salina Health Education Foundation",
     description:
-      "Designed the complete IT and network infrastructure for a new healthcare facility, including network topology, segmentation strategy, server room layout, and security architecture, ensuring HIPAA compliance and operational resilience from day one.",
+      "Planned the network topology, server room layout, and security architecture for a new healthcare facility.",
+    outcome: "Delivered a facility design with network segmentation, failover, and recovery built in from day one.",
     tags: [
       "Network topology & segmentation design",
       "Server room architecture",
@@ -386,8 +390,10 @@ export const projects: Project[] = [
   {
     icon: "scale-balanced",
     title: "Risk & Compliance Program, Saint Francis Ministries",
+    id: "risk-and-compliance",
     description:
-      "Established and contributed to a risk and compliance program across a multi-database healthcare organization, achieving HIPAA alignment and SOC 2 audit readiness while serving as an elected HIPAA committee member.",
+      "Helped establish a risk and compliance program across a multi-database healthcare organization while serving on its HIPAA committee.",
+    outcome: "Aligned policies with HIPAA requirements and prepared the organization for a SOC 2 audit.",
     tags: [
       "Risk assessments & mitigation",
       "HIPAA committee (elected)",
@@ -400,7 +406,8 @@ export const projects: Project[] = [
     icon: "lock",
     title: "Security Modernization, Salina Health Education Foundation",
     description:
-      "Led a targeted security modernization initiative, transitioning the organization from legacy authentication to Azure SSO with MFA and enforcing HTTPS-only policies, measurably improving the security posture.",
+      "Led the transition from legacy authentication and rolled out HTTPS-only policies.",
+    outcome: "Staff gained a single Azure sign-in protected by multifactor authentication.",
     tags: [
       "Azure SSO & MFA enforcement",
       "HTTPS-only policy rollout",
@@ -413,7 +420,8 @@ export const projects: Project[] = [
     icon: "network-wired",
     title: "Sophos NDR on Proxmox, Salina Health Education Foundation",
     description:
-      "Deployed Sophos Network Detection & Response (NDR) on Proxmox for the organization, overcoming undocumented compatibility and configuration challenges to run a commercial enterprise security appliance on an open-source hypervisor. Documented the full solution on GitHub to help others in the community do the same.",
+      "Resolved undocumented compatibility issues to deploy the Sophos Network Detection & Response appliance on an open-source hypervisor.",
+    outcome: "Published a deployment guide for running Sophos NDR on Proxmox.",
     tags: ["Sophos NDR", "Proxmox", "Network Detection & Response", "Virtualization", "Security Research"],
     link: { label: "View on GitHub", href: "https://github.com/BrandonSanders48/SophosNDR-Proxmox" },
   },
@@ -421,14 +429,17 @@ export const projects: Project[] = [
     icon: "server",
     title: "VMware to Proxmox Migration, Salina Health Education Foundation",
     description:
-      "Led an enterprise virtualization migration off VMware to Proxmox across multiple hosts and 10+ production VMs, eliminating recurring licensing costs driven by post-Broadcom acquisition price increases while planning and executing the cutover with minimal disruption to clinical and administrative systems.",
+      "Led the move to Proxmox across multiple hosts and planned the cutover around clinical and administrative operations.",
+    outcome: "Migrated 10+ production VMs and eliminated recurring VMware licensing costs.",
+    caseStudyHref: "/projects/vmware-to-proxmox",
     tags: ["Proxmox", "VMware migration", "Virtualization", "Cost optimization", "Cutover planning"],
   },
   {
     icon: "building-shield",
     title: "Disaster Recovery Hot Site, Salina Health Education Foundation",
     description:
-      "Designed and implemented an active hot site disaster recovery solution using Dell PowerStore Metro synchronous replication paired with a Layer 2 network bridge between sites, enabling near-instant failover with minimal data loss to protect critical healthcare systems during an outage.",
+      "Built a second, active site using Dell PowerStore Metro synchronous replication and a Layer 2 bridge between locations.",
+    outcome: "Enabled critical healthcare systems to fail over to the recovery site with minimal data loss.",
     tags: ["Dell PowerStore Metro", "Disaster recovery", "Layer 2 bridging", "Business continuity", "High availability"],
   },
 ];
@@ -450,7 +461,7 @@ export const volunteerRoles: VolunteerRole[] = [
     period: "Mar 2026 – Present",
     category: "Science & Technology",
     description:
-      "As a Code Taskforce Member with (ISC)², the world's leading cybersecurity professional organization, I volunteer my time and expertise toward expanding access to cybersecurity education globally. This work reflects my belief that a stronger, more diverse cybersecurity workforce benefits everyone.",
+      "As a member of the ISC2 Code Taskforce, I help keep ISC2’s Code of Professional Conduct relevant to the decisions cybersecurity professionals face every day. Leading IT and security for a healthcare organization shapes the perspective I bring to that work. A decision about access to a clinical system, for example, calls for judgment about both patient privacy and the needs of the people delivering care. Across the taskforce, members draw on experience from different industries and regions to help ISC2 put the Code into practice worldwide and refine its guidance as new technologies and professional expectations emerge.",
   },
   {
     icon: "graduation-cap",
@@ -464,6 +475,7 @@ export const volunteerRoles: VolunteerRole[] = [
 ];
 
 export type ExperienceItem = {
+  links?: { label: string; href: string }[];
   role: string;
   period: string;
   /** Company logo under /files/images/logos/, shown beside the role. */
@@ -474,22 +486,27 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     role: "Network Administrator, Salina Health Education Foundation",
+    links: [{ label: "VMware to Proxmox case study", href: "/projects/vmware-to-proxmox" }],
     logo: "/files/images/logos/salina-family-healthcare.png",
     period: "2023 – Present",
     bullets: [
-      "Serve as the sole IT and security lead for a multi-site healthcare organization (4 locations, ~200 users), owning end-to-end infrastructure, operations, and the security program with full accountability for compliance, uptime, and organizational risk posture.",
+      "Serve as the IT and security lead for a multi-site healthcare organization (4 locations, ~200 users), owning end-to-end infrastructure, operations, and the security program with full accountability for compliance, uptime, and organizational risk posture.",
       "Elected to both the Safety Committee and Security Committee, contributing to governance, risk oversight, and policy decisions at the organizational level.",
       "Led a security modernization initiative, transitioning all 4 locations to Azure SSO with MFA enforcement and HTTPS-only policies, reducing credential and access-related risk organization-wide.",
       "Designed and delivered the complete IT infrastructure for a new healthcare facility, from network topology and server room design through endpoint provisioning and disaster recovery.",
       "Designed and implemented an active hot site disaster recovery solution using Dell PowerStore Metro synchronous replication and a Layer 2 network bridge between sites, enabling near-instant failover with minimal data loss.",
       "Led a virtualization migration from VMware to Proxmox across multiple hosts and 10+ production VMs, eliminating recurring licensing costs following Broadcom's VMware price increases.",
-      "Directed vendor selection and contract negotiation for network, phone, and security technology as the organization's sole decision-maker, balancing cost, compliance requirements, and long-term operational needs.",
+      "Directed vendor selection and contract negotiation for network, phone, and security technology as the organization's decision-maker, balancing cost, compliance requirements, and long-term operational needs.",
       "Integrated and secured VoIP and telephony systems, maintaining regulatory compliance and operational continuity throughout the transition.",
       "Proactively identified and remediated vulnerabilities across the network and endpoint environment, maintaining a strong and measurable security baseline.",
     ],
   },
   {
     role: "Cybersecurity Analyst, Saint Francis Ministries",
+    links: [
+      { label: "Risk & Compliance Program", href: "/projects#risk-and-compliance" },
+      { label: "CEO Challenge Coin", href: "/highlights#ceo-challenge-coin" },
+    ],
     logo: "/files/images/logos/saint-francis-ministries.png",
     period: "2021 – 2022",
     bullets: [

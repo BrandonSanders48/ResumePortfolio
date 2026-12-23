@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:ask": "node scripts/check-ask.mjs"
   },
   "dependencies": {
     "@codemirror/lang-html": "^6.4.12",
@@ -16,13 +17,18 @@
     "@fortawesome/react-fontawesome": "^3.5.0",
     "@uiw/react-codemirror": "^4.25.11",
     "bcryptjs": "^3.0.3",
-    "next": "^16.4.1",
-    "nodemailer": "^10.0.10",
+    "next": "^16.4.5",
+    "nodemailer": "^10.3.1",
     "pdf-lib": "^1.17.1",
-    "puppeteer": "^25.11.0",
-    "react": "19.2.8",
+    "puppeteer": "^25.16.0",
+    "react": "19.3.0",
     "react-dom": "19.3.0",
     "sharp": "^0.35.5"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.1"
+    }
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
