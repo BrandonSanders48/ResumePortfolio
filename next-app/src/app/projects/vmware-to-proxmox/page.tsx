@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "VMware to Proxmox Migration",
-  description: "How Brandon Sanders moved 10+ production VMs to Proxmox while limiting disruption to clinical and administrative systems.",
+  description: "How Brandon Sanders moved clinical and administrative systems from VMware to Proxmox and eliminated recurring VMware licensing costs.",
 };
 
 export default function MigrationCaseStudy() {
@@ -19,8 +19,8 @@ export default function MigrationCaseStudy() {
             Moving clinical infrastructure from VMware to Proxmox
           </h1>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed">
-            I moved more than ten production virtual machines off VMware, eliminating a recurring licensing expense
-            while keeping disruption to clinical and administrative work to a minimum.
+            I migrated the systems our clinical and administrative teams rely on from VMware to Proxmox.
+            The move eliminated recurring VMware licensing costs with minimal disruption to staff.
           </p>
         </div>
       </header>
@@ -29,7 +29,7 @@ export default function MigrationCaseStudy() {
         <section>
           <h2 className="mb-3 font-serif text-2xl leading-tight sm:text-3xl">Why revisit VMware?</h2>
           <p>
-            As the sole IT and security lead for a healthcare organization with four locations and roughly 200 users,
+            As IT and security lead for a healthcare organization with four locations and roughly 200 users,
             I was responsible for both infrastructure spending and the systems staff used each day. When VMware
             licensing prices rose after the Broadcom acquisition, keeping the existing platform meant carrying that
             higher cost into future budgets.

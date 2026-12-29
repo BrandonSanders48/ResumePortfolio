@@ -430,7 +430,7 @@ export const projects: Project[] = [
     title: "VMware to Proxmox Migration, Salina Health Education Foundation",
     description:
       "Led the move to Proxmox across multiple hosts and planned the cutover around clinical and administrative operations.",
-    outcome: "Migrated 10+ production VMs and eliminated recurring VMware licensing costs.",
+    outcome: "Eliminated recurring VMware licensing costs with minimal disruption to staff.",
     caseStudyHref: "/projects/vmware-to-proxmox",
     tags: ["Proxmox", "VMware migration", "Virtualization", "Cost optimization", "Cutover planning"],
   },
